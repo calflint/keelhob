@@ -150,7 +150,7 @@ Design **with** the theme, not against it:
 - Keep CSS **direction-agnostic** (use `margin-inline`, `padding-inline`, `inset-inline`) so RTL languages work automatically.
 
 ## 6. Real images, never placeholders
-Every design needs real imagery. Use `image_search` (Openverse, free) to fetch a relevant licensed image and attach it; `image_generate` only if a key is set. Match orientation to the slot (wide hero, square avatar, tall portrait). Always set descriptive `alt`. Optimize/lazy-load (`loading="lazy"`).
+Every design needs real imagery. Use `image_search` (free, no key needed) to fetch a relevant licensed image and attach it — it tries Pexels and Pixabay first if the owner configured a free key, then Openverse and Wikimedia Commons; `image_generate` only if a key is set. Match orientation to the slot (wide hero, square avatar, tall portrait). Always set descriptive `alt`. Optimize/lazy-load (`loading="lazy"`).
 
 ## 7. Motion — the floor
 

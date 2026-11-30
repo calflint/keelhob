@@ -34,7 +34,7 @@ of what Keelhob cannot do yet.
 | **SEO** | `seo_meta`, `seo_analyze`, `seo_schema`, `seo_redirect`, `seo_sitemap` |
 | **Code snippets** | `snippet_save`, `snippet_list`, `snippet_get`, `snippet_toggle`, `snippet_delete` |
 | **Elementor** | `elementor_page`, `elementor_settings`, `elementor_kit` |
-| **Ops** | `manage_updates`, `send_email`, `image_search` (Openverse, free), `image_generate` (API) |
+| **Ops** | `manage_updates`, `send_email`, `image_search` (4 free libraries), `image_generate` (API) |
 | **Autonomy** | `get_dashboard`, `run_agent`, `agent_runs`, `task_save`, `task_list`, `task_run`, `task_delete`, `notify_owner` |
 | **Checkout** | `wc_payments`, `wc_shipping`, `wc_tax` |
 | **Deploy** | `export_bundle`, `import_bundle`, `deploy_push` |
@@ -77,8 +77,13 @@ custom PHP.
 
 ## Images that actually show up
 
-`image_search` pulls real, openly-licensed images from **Openverse** (free, no API key) and
-attaches them; `image_generate` uses an OpenAI-compatible or Google key if you add one in settings.
+`image_search` pulls real, licensed-for-reuse photographs and attaches them. It asks four
+libraries in order and stops at the first that answers: **Pexels** and **Pixabay** when you
+have added their free keys (modern stock photos, no credit line required), then
+**Openverse** and **Wikimedia Commons**, which need no key at all. A rate limit, an outage
+or an empty result moves it to the next one, so one library running out no longer means no
+picture. Only work that may be used commercially and altered is requested.
+`image_generate` uses an OpenAI-compatible or Google key if you add one in settings.
 
 ## Default memory
 

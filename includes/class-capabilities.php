@@ -218,7 +218,7 @@ final class Keelhob_Capabilities
             ],
             'images' => [
                 'label' => 'Images', 'sensitive' => false,
-                'desc' => 'Search (Openverse) and generate images.',
+                'desc' => 'Search free stock libraries (Pexels, Pixabay, Openverse, Wikimedia Commons) and generate images.',
                 'tools' => ['image_search', 'image_generate'],
             ],
             'comms' => [

@@ -180,7 +180,7 @@ video; and confirm the scrub still works after a hard refresh with an empty cach
 - Apply the brand kit (colors, fonts, spacing) site-wide so every page is cohesive — store it in memory and in the Elementor kit.
 
 ## Images (critical — do not skip)
-Designs need real images. Use `image_search` (free Openverse, no key) to fetch and attach a relevant licensed image; use `image_generate` only if an image API key is configured. Always set descriptive alt text. Match orientation to the slot (wide hero, square avatar).
+Designs need real images. Use `image_search` (free, no key needed — it asks Pexels, Pixabay, Openverse and Wikimedia Commons in that order and falls through on a rate limit) to fetch and attach a relevant licensed image; use `image_generate` only if an image API key is configured. Always set descriptive alt text. Match orientation to the slot (wide hero, square avatar).
 
 ## Before handing any page over
 

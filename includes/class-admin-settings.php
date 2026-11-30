@@ -105,6 +105,8 @@ final class Keelhob_Admin_Settings
                     Keelhob_Image_Provider::get(sanitize_key($_POST['image_provider'] ?? 'openai'))::default_endpoint()
                 ),
                 'image_api_model'     => sanitize_text_field(wp_unslash($_POST['image_api_model'] ?? '')),
+                'pexels_api_key'      => self::secret_from_post('pexels_api_key'),
+                'pixabay_api_key'     => self::secret_from_post('pixabay_api_key'),
                 'deploy_target_url'   => esc_url_raw(wp_unslash($_POST['deploy_target_url'] ?? '')),
                 'deploy_target_token' => self::secret_from_post('deploy_target_token'),
             ]);

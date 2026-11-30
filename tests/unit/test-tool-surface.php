@@ -107,6 +107,18 @@ $expected['link_fix']       = ['required' => ['post_id', 'old_url'], 'properties
 $expected['media_set_alt']  = ['required' => ['items'], 'properties' => ['items']];
 $expected['plugin_install'] = ['required' => ['slug'], 'properties' => ['activate', 'slug']];
 
+// image_search gained a `source` parameter when it stopped being one API call.
+// Openverse allows 1000 anonymous searches a DAY for a whole site, and the
+// 1001st used to simply fail with no second option. It now falls through
+// Pexels and Pixabay (only when the owner has configured a free key) to
+// Openverse and Wikimedia Commons (no key, always available), and `source`
+// lets a caller name one instead of accepting that order. This line is the
+// record that the schema change was intended.
+$expected['image_search'] = [
+    'required'   => ['query'],
+    'properties' => ['attach_to', 'orientation', 'per_page', 'query', 'set_featured', 'source'],
+];
+
 KH_Test::same([], array_values(array_diff(array_keys($expected), array_keys($now))), 'no tool was lost in the merge');
 KH_Test::same([], array_values(array_diff(array_keys($now), array_keys($expected))), 'no tool appeared unannounced');
 KH_Test::ok(!isset($now['pro_status']), 'pro_status is gone, which is the one intended removal');

@@ -285,7 +285,11 @@ else works without it. You can switch it off.
 
 ### Images
 
-Search Openverse for free, properly licensed photographs, or generate an image.
+Search free stock photo libraries for properly licensed photographs, or generate an
+image. `image_search` tries Pexels and Pixabay first when the owner has added their
+free keys, then Openverse and Wikimedia Commons, which need no key. It falls through
+on a rate limit, an outage or an empty result, and the reply says which library
+answered. Only commercially-usable, modifiable work is requested.
 Either way it lands in your media library with alt text.
 
 `image_search` · `image_generate`

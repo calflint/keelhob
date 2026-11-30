@@ -279,7 +279,8 @@ cannot be downloaded.
 
 Use Keelhob's own tools:
 
-- **`image_search`** — Openverse, free, licensed. The default for anything
+- **`image_search`** — four free libraries, licensed for commercial use and
+  cropping. The default for anything
   real-world.
 - **`image_generate`** — only when a provider key is set.
 - **`upload_media`** — for the owner's own photographs and footage, which beat

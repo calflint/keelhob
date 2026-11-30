@@ -293,7 +293,7 @@ final class Keelhob_Admin_Screens
                             <?php
                             $img_id = (string) ($s['image_provider'] ?? 'openai');
                             ?>
-                            <p class="kh-u-sub"><strong><?php esc_html_e('AI image generation', 'keelhob'); ?></strong> — <?php esc_html_e('optional. Leave the key blank to use free Openverse stock images via image_search instead.', 'keelhob'); ?></p>
+                            <p class="kh-u-sub"><strong><?php esc_html_e('AI image generation', 'keelhob'); ?></strong> — <?php esc_html_e('optional. Leave the key blank and image_search finds real free stock photos instead — see the stock photo libraries below.', 'keelhob'); ?></p>
                             <?php Keelhob_Admin_Providers::render_media_provider([
                                 'kind'           => 'image',
                                 'providers'      => Keelhob_Image_Provider::providers(),
@@ -309,6 +309,10 @@ final class Keelhob_Admin_Screens
                                 'model_value'    => (string) ($s['image_api_model'] ?? ''),
                                 'endpoint_value' => (string) ($s['image_api_endpoint'] ?? ''),
                             ]); ?>
+
+                            <p class="kh-u-sub"><strong><?php esc_html_e('Free stock photo libraries', 'keelhob'); ?></strong> — <?php esc_html_e('optional, and free. image_search already works with no key at all, using Openverse and Wikimedia Commons. Add a key below and that library is searched first instead, which gives modern stock photography that needs no credit line. Leave both blank to change nothing.', 'keelhob'); ?></p>
+                            <p><label><?php esc_html_e('Pexels API key:', 'keelhob'); ?> <input type="password" name="pexels_api_key" value="<?php echo esc_attr(Keelhob_Secrets::mask((string) ($s['pexels_api_key'] ?? ''))); ?>" class="regular-text kh-u-mono" autocomplete="off"></label> <a href="https://www.pexels.com/api/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('get a free key', 'keelhob'); ?></a></p>
+                            <p><label><?php esc_html_e('Pixabay API key:', 'keelhob'); ?> <input type="password" name="pixabay_api_key" value="<?php echo esc_attr(Keelhob_Secrets::mask((string) ($s['pixabay_api_key'] ?? ''))); ?>" class="regular-text kh-u-mono" autocomplete="off"></label> <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('get a free key', 'keelhob'); ?></a></p>
 
                             <p class="kh-u-sub"><strong><?php esc_html_e('Staging → production deploy', 'keelhob'); ?></strong> <?php esc_html_e('(optional — target for deploy_push: your live site\'s Keelhob endpoint)', 'keelhob'); ?></p>
                             <p><label><?php esc_html_e('Production site URL:', 'keelhob'); ?> <input type="text" name="deploy_target_url" value="<?php echo esc_attr($s['deploy_target_url'] ?? ''); ?>" class="regular-text kh-u-mono" placeholder="https://your-live-site.com"></label></p>

@@ -37,6 +37,8 @@ final class Keelhob_Secrets
         return [
             'agent_api_key',
             'image_api_key',
+            'pexels_api_key',
+            'pixabay_api_key',
             'voice_api_key',
             'notify_telegram_token',
             'telegram_secret',

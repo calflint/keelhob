@@ -228,9 +228,20 @@ An endpoint override sends the same data to whichever gateway you point it at in
 you or the agent writes is sent to OpenAI or Google (same endpoints and terms as
 above) and the returned image is stored in your media library.
 
-**Image search (optional, no key).** image_search queries Openverse
-(https://api.openverse.org) for openly licensed stock images. Only your search
-term is sent. Terms: https://wordpress.org/openverse/terms
+**Image search (no key needed).** image_search asks one free stock photo
+library at a time and stops at the first that answers. Only your search term is
+sent, and nothing else about your site goes with it.
+
+No key, used by default: Openverse (https://api.openverse.org, terms:
+https://wordpress.org/openverse/terms) and Wikimedia Commons
+(https://commons.wikimedia.org). Only work that may be used commercially AND
+altered is requested, so a photo is safe to put on a business page and safe to
+crop.
+
+Optional free keys, asked first when set: Pexels (https://www.pexels.com/api/)
+and Pixabay (https://pixabay.com/api/docs/). These are modern stock photographs
+and neither licence requires a credit line. With no key, no request is ever made
+to either. Add or remove a key in WP Admin > Keelhob > Automation.
 
 **Notifications (optional).** If you configure them, digests and alerts are sent
 to your own email, your own webhook URL, and/or the Telegram Bot API

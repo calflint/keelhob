@@ -262,7 +262,12 @@ you picked. `readme.txt` carries the terms and privacy links for each.
   list and tool results go to the AI provider you chose, so it can decide the
   next step.
 - **Image generation** — the prompt text goes to OpenAI or Google.
-- **Image search** — your search term goes to Openverse. No key needed.
+- **Image search** — your search term goes to one free stock photo library at
+  a time, and nothing else about your site goes with it. Openverse
+  (api.openverse.org) and Wikimedia Commons (commons.wikimedia.org) need no
+  key and are used by default. If you paste a free Pexels or Pixabay key into
+  WP Admin > Keelhob > Automation, that library is asked first and your search
+  term goes to api.pexels.com or pixabay.com instead. No key, no request.
 - **Notifications** — to your own email, your own webhook, your own Telegram bot.
 - **Telegram chat** — your messages, and the agent's replies about your site, go
   through the Telegram Bot API. Messages are also stored in your own database as

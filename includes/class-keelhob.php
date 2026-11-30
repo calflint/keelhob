@@ -111,6 +111,12 @@ final class Keelhob
             'image_api_key'     => '',
             'image_api_endpoint' => '', // blank = the provider's default endpoint
             'image_api_model'   => '',  // blank = the provider's default model
+            // Free stock-photo libraries for image_search. Both keys are free
+            // and optional: blank means image_search uses Openverse and
+            // Wikimedia Commons, which need no key. A key here is tried FIRST,
+            // because better photographs are the only reason to configure one.
+            'pexels_api_key'    => '',
+            'pixabay_api_key'   => '',
             // Autonomous agent runtime. Blank key = autonomy off.
             // See Keelhob_Provider for the supported vendors.
             'agent_provider'     => 'anthropic',

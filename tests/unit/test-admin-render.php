@@ -226,6 +226,8 @@ $kh->update([
     'agent_api_key'       => 'sk-ant-SECRETAGENTKEY',
     'image_api_key'       => 'sk-SECRETIMAGEKEY',
     'deploy_target_token' => 'kh_SECRETDEPLOYTOKEN',
+    'pexels_api_key'      => 'pexels-SECRETPEXELSKEY',
+    'pixabay_api_key'     => 'pixabay-SECRETPIXABAYKEY',
 ]);
 
 ob_start();
@@ -247,6 +249,11 @@ foreach ([
     'image key on Connect'      => ['sk-SECRETIMAGEKEY', $connect],
     'deploy token on Connect'   => ['kh_SECRETDEPLOYTOKEN', $connect],
     'agent key on Automation'   => ['sk-ant-SECRETAGENTKEY', $automation],
+    // Two free stock-photo keys joined the same screen. They are worth less
+    // than an AI provider key, which is exactly why they are the ones most
+    // likely to be rendered carelessly.
+    'Pexels key on Connect'     => ['pexels-SECRETPEXELSKEY', $connect],
+    'Pixabay key on Connect'    => ['pixabay-SECRETPIXABAYKEY', $connect],
 ] as $what => [$secret, $page]) {
     KH_Test::ok(
         strpos($page, $secret) === false,
