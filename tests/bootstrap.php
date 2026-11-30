@@ -1025,6 +1025,7 @@ require_once KEELHOB_DIR . 'includes/class-admin-screens.php';
 require_once KEELHOB_DIR . 'includes/class-admin-automation.php';
 require_once KEELHOB_DIR . 'includes/class-admin-ratings.php';
 require_once KEELHOB_DIR . 'includes/tools/class-tools-filesystem.php';
+require_once KEELHOB_DIR . 'includes/tools/class-tools-ops.php';
 
 // --- notifier -------------------------------------------------------------
 if (!function_exists('wp_mail')) {
