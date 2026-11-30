@@ -5,7 +5,7 @@ Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 8.0
 Donate link: https://ko-fi.com/keelhob
-Stable tag: 2.1.2
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -319,6 +319,35 @@ under Keelhob > Automation. Pick your provider there — the model guide next to
 the exact model IDs to type for each one.
 
 == Changelog ==
+
+= 2.2.0 =
+
+* **Finding a photo no longer depends on one website being free.** image_search
+  used to ask Openverse and nothing else. Openverse allows 1,000 searches a day
+  for your whole site, and once that ran out the search simply failed — so an
+  agent building a page had no picture and no way to get one. It now asks up to
+  four libraries in turn and stops at the first that has something. A library
+  that is busy, down or empty just moves it on to the next.
+* **Fixed: a photo your site was not allowed to use.** The old search asked for
+  every Creative Commons licence, including ones that forbid commercial use and
+  forbid cropping. A real search for "desert dune sunrise" returned exactly such
+  a photo as its first result. Used on a business page that breaks the licence,
+  and cropping it to fit breaks it again, with nothing on screen to warn you.
+  Keelhob now asks only for photos you may use commercially AND edit. You get
+  about half as many results and none of them are a risk.
+* **New, optional, free: better stock photos.** Paste a free Pexels or Pixabay
+  key into Keelhob > Automation and that library is searched first. These are
+  modern stock photographs and neither licence asks for a credit line. Leave
+  both blank and nothing changes: Keelhob keeps using Openverse and Wikimedia
+  Commons, which need no key at all. With no key, no request is ever sent to
+  either company. Your keys are encrypted and the screen only ever shows the
+  last four characters.
+* **The reply now tells you where a photo came from**, which library was asked
+  first, and why any earlier one did not answer. If a key is wrong, the search
+  still works using the free libraries — and this is how you find out, instead
+  of quietly getting worse pictures.
+* image_search also gained its first tests. It had none, which for the tool an
+  agent reaches for most was the wrong gap to have.
 
 = 2.1.2 =
 

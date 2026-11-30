@@ -10,6 +10,134 @@ file is the one written for developers: it names files, says what broke and why,
 and keeps the pre-release history that `readme.txt` presents as if it were
 public. When the two disagree, this file is correct.
 
+## [2.2.0] - 2026-11-30
+
+### Added — `image_search` asks four libraries instead of one
+
+Openverse was the only source, and the Openverse API states its own limits to
+any anonymous caller in its response headers:
+
+```
+x-ratelimit-limit-anon_burst:     100/min
+x-ratelimit-limit-anon_sustained: 1000/day
+```
+
+1000 searches a **day** for a whole site. The 1001st call failed, and an agent
+in the middle of a build had no picture and no second option.
+
+`image_search` now asks up to four libraries in order and stops at the first
+that answers. A rate limit, an outage, a rejected key or an empty result moves
+it to the next one.
+
+| Source | Key | What it is |
+|---|---|---|
+| `pexels` | free, optional | Modern stock photography. Licence requires no credit line. |
+| `pixabay` | free, optional | The same kind of thing. |
+| `openverse` | none | ~700M Creative Commons / public-domain images. |
+| `wikimedia` | none | Wikimedia Commons, with a per-file licence and the artist's name. |
+
+A configured key is tried **first**, because better photographs are the only
+reason anybody would configure one. With neither key set the order is
+`openverse`, `wikimedia`, and no request is ever sent to a source that has no
+key — so a default install behaves as it always did, with a second source
+behind it.
+
+New in `includes/class-image-sources.php`. Every source normalises to the same
+six fields, so the tool's output shape does not change with who answered.
+
+The reply now carries three new keys:
+
+- `source` — which library answered.
+- `tried` — which were asked, in order.
+- `notes` — why the earlier ones did not answer. **Present on success too**, and
+  deliberately: a mistyped Pexels key degrades to Openverse and the search still
+  works, so without this the only symptom of a broken key would be photographs
+  that quietly got worse.
+
+`image_search` gains one parameter, `source`, which names a library instead of
+accepting that order. An unknown value is refused with the list of valid ones.
+Naming a library whose key is not set returns an error that says where the owner
+adds it and where to get one, because the agent relays that string to the only
+person who can act on it.
+
+### Fixed — `image_search` could return a photo the site may not legally use
+
+The request sent `license_type=all`. A live search for "desert dune sunrise"
+against the real API returned a **`by-nc-nd`** photo as the first result:
+NonCommercial **and** NoDerivatives. Publishing that on a business home page
+breaks its licence, and cropping it to fit a hero breaks it a second time — with
+nothing on screen to notice.
+
+It now sends `license_type=commercial,modification`: work that may be used
+commercially **and** altered. The same search returned 125 results instead of
+240. Half the pool, none of it a liability.
+
+Wikimedia Commons needs no equivalent filter; its hosting policy already
+requires both. Pexels and Pixabay licences already allow both.
+
+This was found by calling the API, not by reading its documentation.
+
+### Added — two optional settings
+
+`pexels_api_key` and `pixabay_api_key`, in WP Admin > Keelhob > Automation under
+"Free stock photo libraries". Both free, both optional.
+
+Both are registered in `Keelhob_Secrets::fields()`, so they are encrypted at
+rest with the site's own salts and the admin screen renders a mask rather than
+the value — the same treatment as the AI provider keys.
+`tests/unit/test-admin-render.php` asserts that for each of them.
+
+### Per-source quirks, each found by trying it
+
+- Pixabay refuses `per_page` under 3 with HTTP 400, so it is raised to 3.
+- Pixabay takes its key in the query string; Pexels takes it in an
+  `Authorization` header. A test asserts the Pexels key never reaches the URL,
+  where it would land in access logs.
+- Pixabay has `horizontal` and `vertical` and no square, so `square` sends no
+  filter rather than one that would exclude everything.
+- Wikimedia Commons has no orientation filter at all, so none is sent. Asking
+  for `tall` still returns results rather than pretending to filter.
+- MediaWiki reports a bad request with **HTTP 200 and an error object**, which is
+  why the shared HTTP helper returns an explicit `ok`/`body` envelope: "did the
+  fetch work" and "what did it say" cannot share one array when a valid body may
+  itself contain a key called `error`.
+- A 429 body decodes to a valid array with no results in it. Read as "found
+  nothing" it would hide an exhausted daily allowance completely.
+- The Met Museum was considered and rejected: its search endpoint answers
+  HTTP 410.
+
+### Tests
+
+The suite goes from 4274 to 4357 assertions. `tests/unit/test-tools-ops.php` is
+new in this release and holds 79 of them. Before it, `image_search` had **no**
+unit coverage at all, which is what issue #7 was about: the tool an agent
+reaches for most on a real build was the one nothing watched.
+
+Every guard was break-tested. Removing the fall-through, reversing the source
+order, dropping the Pixabay minimum, moving the Pexels key into the URL,
+unmasking the admin field and restoring `license_type=all` each fail the suite.
+
+One break did not: deleting the 429 check changed nothing, because a 429 body
+has no results and fell through anyway. That is a test gap, not a passing
+grade — an assertion on the note text was added and the break re-run until it
+failed.
+
+`tests/unit/test-tool-surface.php` declares the new `source` parameter as a
+deliberate schema change, in the place that file reserves for saying why.
+
+### Changed — the roadmap renumbered
+
+This release was not on the roadmap. `## Now (2.2)` held five unbuilt items, so
+they move to `## Now (2.3)` and trust / reach / depth move from 2.3 / 2.4 / 2.5
+to 2.4 / 2.5 / 2.6. Nothing was dropped or added; only the numbers moved.
+
+### Documentation
+
+`PRIVACY.md` names the two new hosts and states that no key means no request.
+`readme.txt`, `DOCUMENTATION.md`, `docs/features.md` and the three skills that
+tell an agent to use this tool all said Openverse was the only option. All six
+are corrected, and `lint-skills` still scores 27 of 27 at 100.
+
 ## [2.1.2] - 2026-11-22
 
 ### Fixed — Keelhob could not be set to auto-update

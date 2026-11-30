@@ -3,7 +3,7 @@
  * Plugin Name:       Keelhob
  * Plugin URI:        https://github.com/calflint/keelhob
  * Description:        Self-contained MCP server that gives an AI agent (Claude Code, Claude Desktop, Cursor, Codex…) full, programmatic control of WordPress & WooCommerce — PHP execution, filesystem, content, store, SEO, a code-snippets engine, Elementor building, updates/email, AI/stock images, cross-session memory and a skills engine. <strong>The snippets engine also works on its own:</strong> write PHP, CSS, JS or HTML by hand under Keelhob → Snippets, with a real code editor, a per-snippet on/off switch and a syntax check that will not let broken PHP go live — no AI connected, no abilities switched on. No external dependencies. For development & staging sites.
- * Version:           2.1.2
+ * Version:           2.2.0
  * Requires at least: 6.3
  * Requires PHP:      8.0
  * Author:            Caleb Sammy Arthur-Flints
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('KEELHOB_VERSION', '2.1.2');
+define('KEELHOB_VERSION', '2.2.0');
 define('KEELHOB_FILE', __FILE__);
 define('KEELHOB_DIR', plugin_dir_path(__FILE__));
 define('KEELHOB_URL', plugin_dir_url(__FILE__));

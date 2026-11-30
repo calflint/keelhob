@@ -27,8 +27,8 @@ live MCP endpoint, and a rig running real WordPress.
 
 ## Shipped
 
-<!-- keelhob:latest-release 2.1.2 -->
-**2.1.2 is the latest published release.** That line is not written by hand: a
+<!-- keelhob:latest-release 2.2.0 -->
+**2.2.0 is the latest published release.** That line is not written by hand: a
 test reads the marker above it and fails the build if it stops matching the
 version in `keelhob.php`, which is how this file went eight months out of date
 once and will not again.
@@ -56,7 +56,7 @@ Everything in this section is downloadable today. The full detail is in
 - **Provider choice.** Anthropic, OpenAI and Google, for text, images and
   speech-to-text alike — `class-provider-*.php`, `class-image-provider-*.php`
   and `class-transcribe-provider-*.php`. Bring your own key. Local models
-  through Ollama are the one piece still outstanding, and they are in 2.4.
+  through Ollama are the one piece still outstanding, and they are in 2.5.
 - **Signed releases.** The zip is built from a clean checkout of the tagged
   commit, and the two skill-feed assets carry detached Ed25519 signatures that
   every installed site verifies before it trusts a skill update.
@@ -64,7 +64,7 @@ Everything in this section is downloadable today. The full detail is in
   [keelhob.com](https://keelhob.com) and at the top of the README. This used to
   be the one thing blocking a release. It is recorded.
 
-## Now (2.2) — the holes in the product
+## Now (2.3) — the holes in the product
 
 Being built. These are not new ideas; each one is a gap somebody can hit today.
 
@@ -88,11 +88,11 @@ Being built. These are not new ideas; each one is a gap somebody can hit today.
   origin the plugin does not recognise should say so, not claim a human wrote
   it.
 
-## Next (2.3, 2.4, 2.5)
+## Next (2.4, 2.5, 2.6)
 
 Planned and ordered.
 
-### 2.3 — trust
+### 2.4 — trust
 
 - **An independent security review** of `execute_php`, the filesystem tools and
   the snippet engine, published in full including whatever it finds.
@@ -111,7 +111,7 @@ Planned and ordered.
 - **A hardening guide** for people running this on production anyway. They
   exist. Better they do it well.
 
-### 2.4 — reach
+### 2.5 — reach
 
 - **Local models through Ollama.** The rest of provider choice shipped; this is
   the part that matters to people who will not send their site to anyone's
@@ -128,7 +128,7 @@ Planned and ordered.
   maintain forever. **If you want this, say so in an issue** — that is the
   whole gate, and one real request moves it.
 
-### 2.5 — depth
+### 2.6 — depth
 
 Keelhob stops being a tool that builds sites and becomes one that builds
 tools.
