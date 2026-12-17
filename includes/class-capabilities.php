@@ -87,8 +87,8 @@ final class Keelhob_Capabilities
     {
         return [
             'content' => [
-                'label' => 'Content', 'sensitive' => false,
-                'desc' => 'Create, edit and DELETE posts, pages, media and taxonomies.',
+                'label' => __('Content', 'keelhob'), 'sensitive' => false,
+                'desc' => __('Create, edit and DELETE posts, pages, media and taxonomies.', 'keelhob'),
                 'tools' => ['create_post', 'update_post', 'delete_post', 'get_post', 'list_posts', 'upload_media', 'manage_taxonomy'],
             ],
             // Building a store and running one are different jobs. Products,
@@ -97,28 +97,29 @@ final class Keelhob_Capabilities
             // depends on, so those start switched off - see
             // DISABLED_BY_DEFAULT.
             'store' => [
-                'label' => 'Store (products & catalogue)', 'sensitive' => true,
-                'desc' => 'WooCommerce products, coupons and store settings.',
+                'label' => __('Store (products & catalogue)', 'keelhob'), 'sensitive' => true,
+                'desc' => __('WooCommerce products, coupons and store settings.', 'keelhob'),
                 'tools' => ['wc_product', 'wc_coupon', 'wc_settings'],
             ],
             'store_orders' => [
-                'label' => 'Store (orders & reports)', 'sensitive' => true,
-                'desc' => 'Read and refund orders, and read sales reports.',
+                'label' => __('Store (orders & reports)', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Read and refund orders, and read sales reports.', 'keelhob'),
                 'tools' => ['wc_order', 'wc_report'],
             ],
             'payments' => [
-                'label' => 'Payments (money)', 'sensitive' => true,
-                'desc' => 'Enable and configure payment gateways and keys.',
+                'label' => __('Payments (money)', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Enable and configure payment gateways and keys.', 'keelhob'),
                 'tools' => ['wc_payments'],
             ],
             'shipping' => [
-                'label' => 'Shipping', 'sensitive' => true,
-                'desc' => 'Shipping zones, methods, and rates.',
+                'label' => __('Shipping', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Shipping zones, methods, and rates.', 'keelhob'),
                 'tools' => ['wc_shipping'],
             ],
             'tax' => [
-                'label' => 'Tax', 'sensitive' => true,
-                'desc' => 'Tax settings and rates.',
+                /* translators: WooCommerce tax settings. */
+                'label' => __('Tax', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Tax settings and rates.', 'keelhob'),
                 'tools' => ['wc_tax'],
             ],
             // Setting a site up to be found and improving it afterwards are two
@@ -128,13 +129,13 @@ final class Keelhob_Capabilities
             // redirects is the loop you run forever after launch, which is what a
             // subscription is actually for.
             'seo' => [
-                'label' => 'SEO setup', 'sensitive' => false,
-                'desc' => 'Meta titles and descriptions, JSON-LD schema, the sitemap, robots.txt, llms.txt, and which AI crawlers may read this site.',
+                'label' => __('SEO setup', 'keelhob'), 'sensitive' => false,
+                'desc' => __('Meta titles and descriptions, JSON-LD schema, the sitemap, robots.txt, llms.txt, and which AI crawlers may read this site.', 'keelhob'),
                 'tools' => ['seo_meta', 'seo_schema', 'seo_sitemap'],
             ],
             'seo_optimize' => [
-                'label' => 'SEO optimization', 'sensitive' => false,
-                'desc' => 'Score pages against a target keyword, and manage redirects when URLs change.',
+                'label' => __('SEO optimization', 'keelhob'), 'sensitive' => false,
+                'desc' => __('Score pages against a target keyword, and manage redirects when URLs change.', 'keelhob'),
                 'tools' => ['seo_analyze', 'seo_redirect'],
             ],
             // Site care is the looking-after half of the product, and every
@@ -147,8 +148,8 @@ final class Keelhob_Capabilities
             // plugin_install) are a separate group and a separate decision,
             // because db_cleanup in particular cannot be undone.
             'sitecare' => [
-                'label' => 'Site care (read-only reports)', 'sensitive' => false,
-                'desc' => 'Speed audit, database-junk counts, plugin security and conflict reports, and a broken-link scan. Reads only — none of these changes anything on the site.',
+                'label' => __('Site care (read-only reports)', 'keelhob'), 'sensitive' => false,
+                'desc' => __('Speed audit, database-junk counts, plugin security and conflict reports, and a broken-link scan. Reads only — none of these changes anything on the site.', 'keelhob'),
                 'tools' => ['speed_audit', 'db_cleanup_preview', 'plugin_security_check', 'plugin_conflicts', 'broken_links'],
             ],
             // The other half of site care: the five tools that ACT on what the
@@ -159,8 +160,8 @@ final class Keelhob_Capabilities
             // cannot be undone by anybody. Reading the site's problems and
             // being allowed to overwrite its files are not the same permission.
             'sitecare_fix' => [
-                'label' => 'Site care (fix & clean up)', 'sensitive' => true,
-                'desc' => 'Act on what the site-care reports found: compress and resize original image files, DELETE database junk (this cannot be undone), fix or remove links in posts and Elementor layouts, set image alt text, and install plugins from WordPress.org.',
+                'label' => __('Site care (fix & clean up)', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Act on what the site-care reports found: compress and resize original image files, DELETE database junk (this cannot be undone), fix or remove links in posts and Elementor layouts, set image alt text, and install plugins from WordPress.org.', 'keelhob'),
                 'tools' => ['image_compress', 'db_cleanup', 'link_fix', 'media_set_alt', 'plugin_install'],
             ],
             // Letting the agent write new tools for this site. The code it
@@ -170,13 +171,13 @@ final class Keelhob_Capabilities
             // at all, and that answer is no until the owner says otherwise.
             // See DISABLED_BY_DEFAULT.
             'abilities' => [
-                'label' => 'Let the AI write new code tools', 'sensitive' => true,
-                'desc' => 'Let the AI write brand new tools (PHP code) for this site when the built-in ones cannot do a job, and submit improved versions of them. Nothing it writes runs until you have read the code and approved it yourself.',
+                'label' => __('Let the AI write new code tools', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Let the AI write brand new tools (PHP code) for this site when the built-in ones cannot do a job, and submit improved versions of them. Nothing it writes runs until you have read the code and approved it yourself.', 'keelhob'),
                 'tools' => ['ability_create', 'ability_improve'],
             ],
             'design' => [
-                'label' => 'Design / Elementor', 'sensitive' => false,
-                'desc' => 'Build and edit Elementor pages, kit, settings.',
+                'label' => __('Design / Elementor', 'keelhob'), 'sensitive' => false,
+                'desc' => __('Build and edit Elementor pages, kit, settings.', 'keelhob'),
                 'tools' => ['elementor_page', 'elementor_settings', 'elementor_kit'],
             ],
             // Snippets and raw execution used to share one group. They are
@@ -187,63 +188,64 @@ final class Keelhob_Capabilities
             // maintaining snippets but never running loose PHP could not
             // express that before.
             'snippets' => [
-                'label' => 'Snippets', 'sensitive' => true,
-                'desc' => 'Create, edit, switch on and delete live code snippets (PHP, CSS, JS, HTML) that run on your site.',
+                'label' => __('Snippets', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Create, edit, switch on and delete live code snippets (PHP, CSS, JS, HTML) that run on your site.', 'keelhob'),
                 'tools' => ['snippet_save', 'snippet_list', 'snippet_get', 'snippet_revisions', 'snippet_toggle', 'snippet_delete'],
             ],
             'code_exec' => [
-                'label' => 'Raw code execution', 'sensitive' => true,
-                'desc' => 'Run arbitrary PHP and SQL directly.',
+                'label' => __('Raw code execution', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Run arbitrary PHP and SQL directly.', 'keelhob'),
                 'tools' => ['execute_php', 'execute_sql'],
             ],
             'files' => [
-                'label' => 'Filesystem', 'sensitive' => true,
-                'desc' => 'Browse, read, write and delete files anywhere under the site root, and add PHP that runs on every request.',
+                'label' => __('Filesystem', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Browse, read, write and delete files anywhere under the site root, and add PHP that runs on every request.', 'keelhob'),
                 'tools' => ['read_file', 'write_file', 'edit_file', 'delete_file', 'list_directory', 'write_sandbox_file'],
             ],
             'users' => [
-                'label' => 'Users', 'sensitive' => true,
-                'desc' => 'Create/edit/delete user accounts and roles.',
+                'label' => __('Users', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Create/edit/delete user accounts and roles.', 'keelhob'),
                 'tools' => ['manage_user'],
             ],
             'site_admin' => [
-                'label' => 'Site admin (plugins/themes/options)', 'sensitive' => true,
-                'desc' => 'Options, plugins, themes, menus.',
+                'label' => __('Site admin (plugins/themes/options)', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Options, plugins, themes, menus.', 'keelhob'),
                 'tools' => ['manage_option', 'manage_plugin', 'manage_theme', 'manage_menu'],
             ],
             'updates' => [
-                'label' => 'Updates', 'sensitive' => true,
-                'desc' => 'Update WordPress core, plugins, and themes.',
+                /* translators: WordPress core, plugin and theme updates. */
+                'label' => __('Updates', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Update WordPress core, plugins, and themes.', 'keelhob'),
                 'tools' => ['manage_updates'],
             ],
             'images' => [
-                'label' => 'Images', 'sensitive' => false,
-                'desc' => 'Search free stock libraries (Pexels, Pixabay, Openverse, Wikimedia Commons) and generate images.',
+                'label' => __('Images', 'keelhob'), 'sensitive' => false,
+                'desc' => __('Search free stock libraries (Pexels, Pixabay, Openverse, Wikimedia Commons) and generate images.', 'keelhob'),
                 'tools' => ['image_search', 'image_generate'],
             ],
             'comms' => [
-                'label' => 'Email & notifications', 'sensitive' => true,
-                'desc' => 'Send email and owner notifications.',
+                'label' => __('Email & notifications', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Send email and owner notifications.', 'keelhob'),
                 'tools' => ['send_email', 'notify_owner'],
             ],
             'automation' => [
-                'label' => 'Autonomy (agent & scheduled tasks)', 'sensitive' => true,
-                'desc' => 'Run the agent unattended, and create, run and delete scheduled tasks that act with no human watching.',
+                'label' => __('Autonomy (agent & scheduled tasks)', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Run the agent unattended, and create, run and delete scheduled tasks that act with no human watching.', 'keelhob'),
                 'tools' => ['run_agent', 'task_save', 'task_run', 'task_delete'],
             ],
             'memory' => [
-                'label' => 'Memory & lessons (write)', 'sensitive' => false,
-                'desc' => 'Save/delete cross-session memory, and save lessons that are injected into the tool descriptions the agent reads. The owner can read, edit and delete every lesson on Keelhob > Activity.',
+                'label' => __('Memory & lessons (write)', 'keelhob'), 'sensitive' => false,
+                'desc' => __('Save/delete cross-session memory, and save lessons that are injected into the tool descriptions the agent reads. The owner can read, edit and delete every lesson on Keelhob > Activity.', 'keelhob'),
                 'tools' => ['memory_save', 'memory_delete', 'lesson_save'],
             ],
             'skills' => [
-                'label' => 'Skills (write)', 'sensitive' => false,
-                'desc' => 'Create and delete agent skills, and download the bundled ones from this project over the internet — which can overwrite skills you have edited.',
+                'label' => __('Skills (write)', 'keelhob'), 'sensitive' => false,
+                'desc' => __('Create and delete agent skills, and download the bundled ones from this project over the internet — which can overwrite skills you have edited.', 'keelhob'),
                 'tools' => ['skill_save', 'skill_delete', 'skill_refresh'],
             ],
             'deploy' => [
-                'label' => 'Deploy to production', 'sensitive' => true,
-                'desc' => 'Export/import bundles and push to the production site.',
+                'label' => __('Deploy to production', 'keelhob'), 'sensitive' => true,
+                'desc' => __('Export/import bundles and push to the production site.', 'keelhob'),
                 'tools' => ['export_bundle', 'import_bundle', 'deploy_push'],
             ],
         ];
